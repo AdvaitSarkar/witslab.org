@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
   <title>WITS Lab — Work, Intelligence, and Thought Science</title>
@@ -35,6 +35,7 @@
   <script src="/assets/js/contact.js" defer></script>
   <script src="/assets/js/nav.js" defer></script>
   <script src="/assets/js/typing.js" defer></script>
+  <script src="/assets/js/latest-posts.js" defer></script>
 
   <script type="application/ld+json">
   {
@@ -72,7 +73,6 @@
           <li><a href="/people/">People</a></li>
           <li><a href="/experiments/">Experiments</a></li>
           <li><a href="/partners/">Partners</a></li>
-          <li><a href="/news/">News</a></li>
           <li><a href="/press/">Press</a></li>
           <li><a href="/blog/">Blog</a></li>
           <li><a href="/careers/">Careers</a></li>
@@ -108,26 +108,15 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="news-title">
+    <section class="section" aria-labelledby="latest-title">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="news-title">Latest from the lab</h2>
+          <h2 id="latest-title">Latest from the lab</h2>
         </div>
-        <ul class="entries">
-          <li class="entry is-open">
-            <span class="entry-meta">Date</span>
-            <span class="entry-title">News to be announced</span>
-          </li>
-          <li class="entry is-open">
-            <span class="entry-meta">Date</span>
-            <span class="entry-title">News to be announced</span>
-          </li>
-          <li class="entry is-open">
-            <span class="entry-meta">Date</span>
-            <span class="entry-title">News to be announced</span>
-          </li>
-        </ul>
-        <p class="more"><a href="/news/">All news</a></p>
+        <div id="latest-posts">
+          <p class="more-note">Short updates and longer essays from WITS.</p>
+        </div>
+        <p class="more"><a href="/blog/">All blog posts</a></p>
       </div>
     </section>
 
@@ -164,20 +153,18 @@
       </div>
       <div>
         <h2 class="label">Follow</h2>
-        <!-- Replace each placeholder <span class="soon"> with <a href="…"> once the profile exists. -->
         <ul class="social">
-          <li><span class="soon">LinkedIn</span></li>
-          <li><span class="soon">YouTube</span></li>
-          <li><span class="soon">Instagram</span></li>
-          <li><span class="soon">X (Twitter)</span></li>
-          <li><span class="soon">Bluesky</span></li>
+          <li><a href="https://www.linkedin.com/company/wits-lab">LinkedIn</a></li>
+          <li><a href="https://bsky.app/profile/witslab.bsky.social">Bluesky</a></li>
+          <li><a href="https://x.com/wits_lab">X (Twitter)</a></li>
+          <li><a href="https://www.instagram.com/wits_lab/">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@wits_lab">TikTok</a></li>
+          <li><a href="https://www.youtube.com/@witslab">YouTube</a></li>
         </ul>
-        <p class="footer-note">Social profiles coming soon.</p>
       </div>
     </div>
     <div class="wrap footer-base">
-      <p>&copy; 2026 WITS Lab</p>
-      <p>This site uses no cookies or tracking.</p>
+      <p>&copy; WITS Lab</p>
     </div>
   </footer>
 </body>

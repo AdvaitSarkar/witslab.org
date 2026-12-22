@@ -4,7 +4,7 @@
     <title>WITS Lab blog</title>
     <link>https://witslab.org/blog/</link>
     <atom:link href="https://witslab.org/blog/feed.xml" rel="self" type="application/rss+xml"/>
-    <description>Essays and updates from WITS Lab.</description>
+    <description>Short updates and longer essays from WITS Lab.</description>
     <language>en-gb</language>
     <!-- Add one <item> per post, newest first. See _templates/README.md. -->
   </channel>
