@@ -29,13 +29,13 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="alternate" type="application/rss+xml" title="WITS Lab blog" href="/blog/feed.xml">
 
-  <link rel="preload" href="/assets/fonts/source-code-pro-light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/source-code-pro-semibold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
   <script src="/assets/js/contact.js" defer></script>
   <script src="/assets/js/nav.js" defer></script>
 </head>
-<body>
+<body data-section="blog">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -72,8 +72,10 @@
         </div>
       </header>
       <div class="section section-flush">
-        <div class="wrap prose">
-          <p>Post body. Use ordinary HTML: paragraphs, headings (h2, h3), lists, links, and images.</p>
+        <div class="wrap">
+          <div class="prose">
+            <p>Post body. Use ordinary HTML: paragraphs, headings (h2, h3), lists, quotations, links, and images.</p>
+          </div>
         </div>
       </div>
     </article>

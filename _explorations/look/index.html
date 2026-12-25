@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="robots" content="noindex">
+  <title>Look and feel explorations — WITS Lab</title>
+  <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="shell.css">
+  <script src="shell.js" defer></script>
+</head>
+<body>
+  <!-- Shows the old pages in ../before/ and restyles them on the fly. -->
+  <iframe id="site" title="Preview of the site"></iframe>
+  <aside class="bar" aria-label="Preview controls">
+    <p class="bar-note" id="note"></p>
+    <div class="bar-row">
+      <div class="bar-group" id="looks" role="group" aria-label="Direction"></div>
+      <div class="bar-group" id="body-choice" hidden>
+        <span class="bar-label" id="body-label">Body text</span>
+        <div class="bar-group" id="bodies" role="group" aria-labelledby="body-label"></div>
+      </div>
+      <div class="bar-group" id="pages" role="group" aria-label="Page"></div>
+    </div>
+  </aside>
+</body>
+</html>

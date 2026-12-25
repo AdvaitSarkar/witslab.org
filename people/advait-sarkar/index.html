@@ -29,13 +29,13 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="alternate" type="application/rss+xml" title="WITS Lab blog" href="/blog/feed.xml">
 
-  <link rel="preload" href="/assets/fonts/source-code-pro-light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/source-code-pro-semibold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
   <script src="/assets/js/contact.js" defer></script>
   <script src="/assets/js/nav.js" defer></script>
 </head>
-<body>
+<body data-section="people">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -63,10 +63,12 @@
   </header>
 
   <main id="main">
-    <section class="page-hero" aria-labelledby="title">
+    <section class="page-hero profile" aria-labelledby="title">
       <div class="wrap profile-head">
-        <img class="profile-portrait" src="/assets/img/people/advait-sarkar-640.jpg" width="480" height="480" alt="Portrait of Advait Sarkar">
-        <div>
+        <div class="profile-figure">
+          <img class="profile-portrait" src="/assets/img/people/advait-sarkar-640.jpg" width="480" height="480" alt="Portrait of Advait Sarkar">
+        </div>
+        <div class="profile-id">
           <p class="label">Director</p>
           <h1 id="title">Advait Sarkar<span class="caret" aria-hidden="true"></span></h1>
           <p class="profile-affiliation">University College London and University of Cambridge</p>
@@ -76,15 +78,7 @@
             <li><a href="https://www.ted.com/talks/advait_sarkar_how_to_stop_ai_from_killing_your_critical_thinking">TED talk</a></li>
           </ul>
         </div>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="about-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="about-title">About</h2>
-        </div>
-        <div class="prose">
+        <div class="prose profile-bio">
           <p>Advait Sarkar directs WITS Lab. He is an affiliated lecturer at the University of Cambridge and an honorary lecturer at University College London, and was previously a researcher at Microsoft, where his work contributed to features in Excel, PowerPoint, and Teams.</p>
           <p>His research studies how to design human interfaces for artificial intelligence, and how to help people program and interact with data. His recent work examines how generative AI affects cognition, knowledge work, organisations, and society, and how AI might challenge and provoke us so that we think more critically, rather than less.</p>
           <p>He spoke at TEDAI Vienna about AI as a tool for thought, advises governments and regulators on technology, automation, and data, and has designed and taught graduate courses at Cambridge on human-centred AI and on critical approaches to technology.</p>

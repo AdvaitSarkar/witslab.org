@@ -1,0 +1,95 @@
+/* 3 · Mosaic: a tiled wall fills the header. Every page has its own, and every paper gets a tile. */
+
+:root {
+  --wall: url("art/wall-home.svg");
+  --frieze: auto 8rem; /* 32px tiles */
+}
+[data-page="home"] { --frieze: auto 16rem; } /* its wall is twice as tall */
+[data-page="research"] { --wall: url("art/wall-research.svg"); }
+[data-page="people"] { --wall: url("art/wall-people.svg"); }
+[data-page="experiments"] { --wall: url("art/wall-experiments.svg"); }
+[data-page="partners"] { --wall: url("art/wall-partners.svg"); }
+[data-page="press"] { --wall: url("art/wall-press.svg"); }
+[data-page="blog"] { --wall: url("art/wall-blog.svg"); }
+[data-page="careers"] { --wall: url("art/wall-careers.svg"); }
+
+.site-header { background: url("/assets/img/texture/grain.svg") 0 0 / 300px 300px fixed, var(--paper); }
+
+.hero::before, .page-hero::before {
+  z-index: 0;
+  -webkit-mask: none;
+  mask: none;
+  background: var(--wall) left top / var(--frieze) repeat-x;
+}
+
+/* Narrow screens: a frieze under the title. */
+.hero, .page-hero { padding-block: 1.25rem calc(8rem + 1.5rem); }
+.hero::before, .page-hero::before { inset: auto 0 0; height: 8rem; }
+
+@media (min-width: 56rem) {
+  .hero, .page-hero:not(:has(.profile-head)) { padding-block: 1.75rem; }
+  .page-hero:not(:has(.profile-head)) { display: grid; align-items: center; min-height: 12rem; }
+  /* `round` keeps whole tiles, whatever the height of the header. */
+  .hero::before, .page-hero:not(:has(.profile-head))::before {
+    inset: 0 0 0 50%;
+    height: auto;
+    background: var(--wall) left top / auto repeat round;
+  }
+  .hero > .wrap, .page-hero > .wrap:not(.profile-head) { display: block; padding-right: calc(50% + 2.5rem); }
+  .page-hero .lede { margin-top: 0.75rem; }
+  .page-hero h1 { font-size: 3.25rem; }
+
+  .hero h1 { font-size: clamp(2.5rem, 4.4vw, 3.5rem); }
+  .hero .typing-demo { justify-content: start; margin-bottom: 1.75rem; }
+  .hero .status { margin: 0 0 0.75rem; }
+  .hero .lede { margin-top: 1.25rem; }
+}
+
+/* ---------- Profiles: the wall is a frieze, and the portrait is set into it ---------- */
+
+.page-hero:has(.profile-head) { padding-block: 1.5rem 0; }
+.page-hero:has(.profile-head)::before { inset: 0 0 auto; height: 8rem; background-size: auto 16rem; }
+.profile-head { position: relative; }
+.profile-portrait { box-shadow: 0 0 0 6px var(--paper); border-radius: 0; }
+.profile-id { padding-top: 0; }
+@media (min-width: 48rem) {
+  .profile-id { padding-top: 7.75rem; }
+}
+
+/* ---------- Tiles for papers and posts ---------- */
+
+.work { grid-template-columns: 3.25rem minmax(0, 1fr); column-gap: 1rem; }
+.work > * { grid-column: 2; }
+.work::before {
+  content: "";
+  grid-area: 1 / 1 / span 4;
+  width: 3.25rem;
+  height: 3.25rem;
+  margin-top: 0.1875rem;
+  background: url("art/emblems.svg") calc(-3.25rem * (var(--row, 0) + var(--i, 0))) 0 / auto 3.25rem;
+}
+.work:nth-child(2) { --i: 1; }
+.work:nth-child(3) { --i: 2; }
+.work:nth-child(4) { --i: 3; }
+.work:nth-child(5) { --i: 4; }
+.work:nth-child(6) { --i: 5; }
+.works-group:nth-child(2) { --row: 4; }
+.works-group:nth-child(3) { --row: 8; }
+.works-group:nth-child(4) { --row: 12; }
+
+.person { border-color: transparent; background: #fff; border-radius: 0; }
+.portrait { border: 0; }
+
+/* ---------- Footer ---------- */
+
+.site-footer { padding-top: 2rem; }
+.site-footer::before {
+  content: "";
+  top: 0;
+  left: 0;
+  width: 100%;
+  max-width: none;
+  height: 2rem;
+  transform: none;
+  background: var(--wall) center top / var(--frieze);
+}

@@ -1,0 +1,117 @@
+/* 1 · Ink: a dark header and footer, with the fans lit up on it. */
+
+:root {
+  --night: #192228; /* the designer's background for the reversed logo */
+  --r: 24px;        /* scallop radius: same fans as the pattern on the current site */
+}
+
+.site-header {
+  background: url("art/grain-light.svg") 0 0 / 300px 300px, var(--night);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.brand, .site-nav a, .nav-toggle { color: #f7f9fa; }
+.site-nav a:hover, .nav-toggle:hover, .site-nav a[aria-current] { color: #a6c8ff; }
+.site-nav a[aria-current] { box-shadow: inset 0 -2px 0 #a6c8ff; }
+.site-header :focus-visible, .page-hero a:focus-visible, .site-footer :focus-visible { outline-color: #a6c8ff; }
+
+/* ---------- Header band ---------- */
+
+.hero, .page-hero { color: #f7f9fa; padding-bottom: calc(1.75rem + var(--r)); }
+.hero { padding-top: 1.25rem; }
+.page-hero { padding-top: 1.75rem; }
+
+.hero::before, .page-hero::before, .profile-head::before {
+  content: "";
+  z-index: -1;
+  pointer-events: none;
+  background:
+    url("art/grain-light.svg") 0 0 / 300px 300px,
+    linear-gradient(var(--night), rgba(25, 34, 40, 0) 7rem),
+    linear-gradient(90deg, rgba(25, 34, 40, 0.94) 10%, rgba(25, 34, 40, 0.55) 50%, rgba(25, 34, 40, 0) 85%),
+    radial-gradient(70% 160% at 88% 30%, rgba(40, 103, 225, 0.42), rgba(40, 103, 225, 0) 70%),
+    url("art/fans-night.svg") right top / 480px 480px,
+    var(--night);
+  /* The bottom edge is cut into scallops, so the paper overlaps the band like a row of fans. */
+  --cut: radial-gradient(circle at 50% 100%, transparent calc(var(--r) - 0.5px), #000 var(--r)) 50% 100% / calc(2 * var(--r)) var(--r) repeat-x,
+    linear-gradient(#000, #000) 0 0 / 100% calc(100% - var(--r) + 0.5px) no-repeat;
+  -webkit-mask: var(--cut);
+  mask: var(--cut);
+}
+.hero::before, .page-hero::before { inset: 0; height: auto; }
+
+/* Text runs the full width on narrow screens, so the fans are dimmer behind it. */
+@media (max-width: 55.99rem) {
+  .hero::before, .page-hero::before, .profile-head::before {
+    background:
+      url("art/grain-light.svg") 0 0 / 300px 300px,
+      linear-gradient(var(--night), rgba(25, 34, 40, 0) 7rem),
+      linear-gradient(90deg, rgba(25, 34, 40, 0.92) 10%, rgba(25, 34, 40, 0.66) 55%, rgba(25, 34, 40, 0.42)),
+      radial-gradient(70% 160% at 88% 30%, rgba(40, 103, 225, 0.42), rgba(40, 103, 225, 0) 70%),
+      url("art/fans-night.svg") right top / 480px 480px,
+      var(--night);
+  }
+}
+
+.suggestion { color: #97a5b1; }
+.caret { background: #a6c8ff; }
+.hero .lede, .page-hero .lede { color: #d5dde3; }
+.page-hero .lede a { color: #a6c8ff; }
+.status, .page-hero .label { color: #a8b5c0; }
+.status::before { background: #a6c8ff; }
+
+/* The typing demo stays a white field, so it glows. */
+.typing { border-color: #63717a; color: var(--ink); }
+.typing .caret { background: var(--cursor); }
+.typing .suggestion { color: var(--slate-text); }
+
+/* ---------- Profiles: the band sits behind the name, and the portrait hangs over its edge ---------- */
+
+.page-hero:has(.profile-head) { padding-bottom: 0; }
+.page-hero:has(.profile-head)::before { content: none; }
+.profile-head::before {
+  grid-area: 1 / 1 / span 2 / -1;
+  align-self: stretch;
+  margin: -1.75rem calc(50% - 50vw) calc(-1 * var(--r));
+}
+.profile-id { padding-bottom: 1.25rem; }
+.profile-affiliation { color: #d5dde3; }
+.profile-links a { color: #a6c8ff; }
+.profile-portrait { box-shadow: 0 0 0 5px var(--paper), 0 10px 16px -12px rgba(25, 34, 40, 0.5); }
+.profile-figure .work-meta { margin-top: 0.75rem; }
+.profile-bio { color: var(--ink); padding-top: calc(var(--r) + 0.25rem); }
+
+@media (max-width: 47.99rem) {
+  .profile-figure .work-meta { color: #a8b5c0; }
+}
+@media (min-width: 48rem) {
+  .profile-head::before { grid-area: 1 / 1 / auto / -1; }
+  .profile-id { padding-top: 0.5rem; }
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  margin-top: calc(1.5rem + var(--r));
+  background: url("art/grain-light.svg") 0 0 / 300px 300px, var(--night);
+  color: #a8b5c0;
+}
+.site-footer::before {
+  content: "";
+  top: calc(-1 * var(--r) + 0.5px);
+  left: 0;
+  width: 100%;
+  max-width: none;
+  height: var(--r);
+  transform: none;
+  background: radial-gradient(circle at 50% 100%, var(--night) calc(var(--r) - 0.5px), transparent var(--r)) 50% 0 / calc(2 * var(--r)) var(--r) repeat-x;
+}
+.site-footer .label { color: #a8b5c0; }
+.footer-email, .footer-email a { color: #a6c8ff; }
+
+/* Dropdown menu on narrow screens */
+@media (max-width: 55.99rem) {
+  .site-nav.has-toggle ul { background: var(--night); border-color: #3a4852; }
+  .site-nav.has-toggle li + li { border-color: #2b3942; }
+  .site-nav.has-toggle a[aria-current]::before { background: #a6c8ff; }
+}

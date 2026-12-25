@@ -1,0 +1,287 @@
+/* People page explorations. Nothing here is used by the live site. */
+
+/* ---------- Scaffolding ---------- */
+
+body { padding-bottom: 7.5rem; }
+[hidden] { display: none !important; }
+
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Stand-in portraits for the fictional sample people. */
+.initials {
+  display: grid;
+  place-items: center;
+  background: var(--wash);
+  color: var(--slate-text);
+  font: 300 1.25rem/1 var(--mono);
+}
+
+/* Switcher */
+
+.switcher {
+  position: fixed;
+  left: 50%;
+  bottom: 1rem;
+  z-index: 50;
+  transform: translateX(-50%);
+  width: min(calc(100% - 2rem), 60rem);
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--field);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 32px -12px rgba(25, 34, 40, 0.3);
+  font: 400 0.8125rem/1.4 var(--sans);
+}
+.switcher-desc { margin: 0 0 0.6rem; color: var(--ink); }
+.switcher-desc strong { font: 600 0.8125rem/1.4 var(--mono); }
+.switcher-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
+.switcher-buttons { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+.switcher button {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--field);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font: 600 0.75rem/1 var(--mono);
+  cursor: pointer;
+}
+.switcher button:hover { border-color: var(--cursor); color: var(--cursor); }
+.switcher button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.switcher-full { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--slate-text); cursor: pointer; }
+
+@media (max-width: 39.99rem) {
+  .switcher-desc { display: none; }
+  .switcher button { padding: 0.35rem 0.45rem; font-size: 0.6875rem; }
+}
+
+/* ---------- Shared by several variants ---------- */
+
+.person-role {
+  font: 600 0.75rem/1.4 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--slate-text);
+}
+
+/* ---------- 0 · Before (the grouped layout that Flow replaced) ---------- */
+
+.people-group + .people-group { margin-top: 1.75rem; }
+.people-group h2 {
+  margin: 0 0 1rem;
+  font: 600 0.875rem/1.4 var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ---------- 1 · Flow ---------- */
+
+[data-name="Flow"] .people { grid-auto-rows: 1fr; }
+
+/* The cursor stands between the last person and the first open place. */
+[data-name="Flow"] .person:not(.is-open) + .person.is-open { overflow: visible; }
+[data-name="Flow"] .person:not(.is-open) + .person.is-open::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: calc(-0.5rem - 2px);
+  width: 2px;
+  background: var(--cursor);
+}
+
+/* ---------- 2 · Byline ---------- */
+
+.byline {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  font: 300 clamp(1.25rem, 3vw, 2.125rem)/2.25 var(--mono);
+  letter-spacing: -0.015em;
+}
+.byline li { display: inline; }
+.byline a { color: var(--ink); text-decoration: none; white-space: nowrap; }
+.byline a:hover { color: var(--cursor); }
+.byline .face {
+  display: inline-grid;
+  width: 1.9em;
+  height: 1.9em;
+  margin-right: 0.35em;
+  border: 1px solid var(--field);
+  border-radius: 4px;
+  object-fit: cover;
+  object-position: center top;
+  vertical-align: -0.6em;
+}
+.byline .initials {
+  width: calc(1.9em / 0.6);
+  height: calc(1.9em / 0.6);
+  margin-right: calc(0.35em / 0.6);
+  font-size: 0.6em;
+  vertical-align: 0.24em;
+}
+.byline sup {
+  margin-left: 0.1em;
+  font: 600 0.5em/1 var(--mono);
+  vertical-align: 0.8em;
+  color: var(--cursor);
+}
+.byline .suggestion { white-space: nowrap; color: var(--slate-text); }
+
+.footnotes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.125rem 1.5rem;
+  margin: 0.375rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+  color: var(--slate-text);
+}
+.byline + .footnotes { margin-top: 1rem; }
+/* The short rule above footnotes in a printed paper. */
+.byline + .footnotes::before {
+  content: "";
+  flex: 0 0 100%;
+  height: 1px;
+  margin-bottom: 0.625rem;
+  background: linear-gradient(var(--slate), var(--slate)) left / 9rem 1px no-repeat;
+}
+.footnotes sup { margin-right: 0.3em; font: 600 0.75em/1 var(--mono); color: var(--cursor); }
+
+/* ---------- 3 · Sentence ---------- */
+
+/* Line height is the card height plus a gap, so every line is evenly spaced. */
+.sentence {
+  --card: 3.75rem;
+  margin: -0.25rem 0;
+  font: 300 clamp(1.25rem, 2.2vw, 1.5rem)/calc(var(--card) + 0.5rem) var(--mono);
+  letter-spacing: -0.01em;
+}
+.sentence .suggestion { color: var(--slate-text); }
+.chip {
+  display: inline-flex;
+  max-width: 100%;
+  min-height: var(--card);
+  overflow: hidden;
+  vertical-align: middle;
+  border: 1px solid var(--field);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  line-height: 1.4;
+  text-decoration: none;
+  letter-spacing: 0;
+  transition: border-color 150ms;
+}
+/* Keeps the comma with its card. */
+.chip-stop { white-space: nowrap; }
+.chip-stop .chip { max-width: calc(100% - 1.5ch); margin-right: -0.15em; white-space: normal; }
+.chip:hover { border-color: var(--cursor); }
+.chip:hover b { color: var(--cursor); }
+.chip-face {
+  flex: none;
+  width: var(--card);
+  height: auto;
+  border-right: 1px solid var(--field);
+  object-fit: cover;
+  object-position: center top;
+}
+.chip-face.is-tall { aspect-ratio: 1; }
+/* Cards mostly get a line each on phones, so the words can sit closer together. */
+@media (max-width: 39.99rem) {
+  .sentence { --card: 3.25rem; line-height: 1.7; }
+  .chip { margin-block: 0.25rem; }
+}
+.chip-text { display: grid; align-content: center; padding: 0.375rem 0.875rem; }
+.chip b { font: 600 0.9375rem/1.4 var(--mono); }
+.chip small { font: 400 0.8125rem/1.4 var(--sans); color: var(--slate-text); }
+
+/* ---------- 4 · Group photo ---------- */
+
+.group {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(50%, 9.5rem), 1fr));
+  gap: 1.25rem 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sitter { position: relative; }
+.sitter-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center top;
+}
+.sitter-text { display: grid; gap: 0.2rem; padding: 0.75rem 1rem 0 0; }
+.sitter .person-role, .niche .person-role { font-size: 0.6875rem; }
+.not-pictured { margin: 1.5rem 0 0; font: 300 1.125rem/1.6 var(--mono); }
+.not-pictured .suggestion { color: var(--slate-text); }
+
+/* One set of tones makes separate portraits read as one picture. */
+.sitter-photo, .arch-photo { filter: grayscale(1); transition: filter 200ms; }
+.sitter:is(:hover, :focus-within) .sitter-photo,
+.niche:is(:hover, :focus-within) .arch-photo { filter: none; }
+.sitter:hover .person-name, .niche:not(.is-open):hover .person-name { color: var(--cursor); }
+
+/* ---------- 5 · Arcade ---------- */
+
+.arcade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(50%, 9.5rem), 1fr));
+  gap: 1.5rem 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.niche { position: relative; }
+.arch {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1.05;
+  padding: 14px 14px 0;
+  border: 1px solid var(--field);
+  border-radius: 999px 999px 0 0;
+}
+.arch::before {
+  content: "";
+  position: absolute;
+  inset: 6px 6px 0;
+  border: 1px solid var(--field);
+  border-bottom: 0;
+  border-radius: inherit;
+}
+.arch-photo {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px 999px 0 0;
+  object-fit: cover;
+  object-position: center top;
+}
+.niche-text { display: grid; gap: 0.2rem; padding: 0.75rem 0.75rem 0; text-align: center; justify-items: center; }
+
+/* Open places: nested arches. Arcs fill the round top (as tall as half the
+   width), then run on as straight lines to the floor. */
+.niche.is-open .arch {
+  --top: calc(50% / 1.05);
+  background:
+    repeating-radial-gradient(50% 100% at 50% 100%, transparent 0 calc(12.5% - 1px), var(--field) calc(12.5% - 0.5px) 12.5%) top / 100% var(--top) no-repeat,
+    repeating-linear-gradient(to right, var(--field) 0 1px, transparent 1px 12.5%) left bottom / 50% calc(100% - var(--top)) no-repeat,
+    repeating-linear-gradient(to left, var(--field) 0 1px, transparent 1px 12.5%) right bottom / 50% calc(100% - var(--top)) no-repeat;
+}
+.niche.is-open .arch::before { content: none; }
+.niche:not(.is-open) + .niche.is-open .arch::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -2px;
+  width: 2px;
+  background: var(--cursor);
+}
+.niche.is-open .person-name { font-weight: 300; font-style: italic; color: var(--slate-text); }

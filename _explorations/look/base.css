@@ -1,0 +1,164 @@
+/* Shared by every direction. These are the structural fixes; the directions add the beauty.
+   1. No grey hairlines. Space, tone and type separate things instead.
+   2. The full width is used: headings on the left, content on the right.
+   3. A profile's bio sits beside the portrait, so the header has no hole in it. */
+
+@font-face {
+  font-family: "Source Sans 3";
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("fonts/source-sans-3.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("fonts/source-sans-3-italic.woff2") format("woff2");
+}
+
+:root {
+  --sans: "Source Sans 3", system-ui, sans-serif;
+  --side: 18rem;      /* left column */
+  --between: 3rem;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  font-size: 1.1875rem; /* Source Sans is drawn smaller than system fonts */
+  line-height: 1.55;
+}
+main { overflow-x: clip; }
+.site-footer { flex: 1 0 auto; margin-top: 2.5rem; }
+
+/* ---------- 1. No hairlines ---------- */
+
+.section::before, .site-footer::before { content: none; }
+.entries, .entry, .work, .profile-works, .footer-base { border: 0; }
+.footer-base { padding-top: 0; }
+
+/* The sticky header casts a shadow once the page scrolls, instead of drawing a line. */
+@keyframes header-rule {
+  from { box-shadow: 0 8px 20px -14px transparent; }
+  to { box-shadow: 0 8px 20px -14px rgba(25, 34, 40, 0.45); }
+}
+
+/* Titles look like links because of the arrow, not a grey underline. */
+.work-title, .entry-title a { text-decoration: none; }
+.work-title, span.work-title, .entry-title { font-size: 1.1875rem; font-weight: 600; line-height: 1.35; }
+a.work-title::after { content: "\2009\2197"; color: var(--cursor); font-weight: 400; }
+.more a, .profile-links a, .social a { text-decoration: none; }
+:is(.more, .profile-links, .social) a:hover { text-decoration: underline; }
+
+.work-blurb { margin: 0; font-size: 1.0625rem; line-height: 1.5; }
+.work-meta { font-size: 0.9375rem; }
+.work { padding-block: 0; align-content: start; }
+.work-list { display: grid; gap: 1.5rem 2.25rem; }
+
+/* ---------- The cursor follows you: it appears after whatever you point at ---------- */
+
+.site-nav a { position: relative; }
+.site-nav a:not([aria-current]):hover::after {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: calc(100% + 1px);
+  width: 2px;
+  background: currentColor;
+  animation: blink 1.1s steps(1, end) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-nav a::after { animation: none !important; }
+}
+
+/* ---------- 2. Use the width ---------- */
+
+.section h2 { font-size: clamp(1.625rem, 2.6vw, 1.75rem); line-height: 1.25; text-wrap: balance; }
+.lede { font-size: clamp(1.1875rem, 2vw, 1.375rem); line-height: 1.5; }
+.section { padding-block: clamp(1.75rem, 4vw, 2.75rem); }
+.section-flush { padding-top: clamp(1.75rem, 3vw, 2.25rem); }
+.section-head { margin-bottom: 0.875rem; }
+
+@media (min-width: 56rem) {
+  /* Page titles: the subtitle follows the title on the same line. */
+  .page-hero > .wrap:not(.profile-head) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 28rem);
+    justify-content: start;
+    align-items: last baseline;
+    column-gap: var(--between);
+  }
+  .page-hero h1 { max-width: 17.5ch; text-wrap: balance; }
+  .page-hero > .wrap > .label { grid-column: 1 / -1; }
+  .page-hero .lede { margin: 0; }
+
+  .hero > .wrap {
+    display: grid;
+    grid-template-columns: var(--side) minmax(0, 1fr);
+    column-gap: var(--between);
+  }
+  .hero > .wrap > :is(.typing-demo, h1) { grid-column: 1 / -1; }
+  .hero h1 { max-width: none; }
+  .hero .status { grid-row: 3; margin: 1.75rem 0 0; }
+  .hero .lede { grid-row: 3; margin: 1.375rem 0 0; }
+
+  /* Sections: heading on the left, content on the right. */
+  .section > .wrap:has(> .section-head) {
+    display: grid;
+    grid-template-columns: var(--side) minmax(0, 1fr);
+    column-gap: var(--between);
+  }
+  .section > .wrap > .section-head { grid-row: 1 / span 9; margin: 0; align-content: start; }
+  .section > .wrap > :not(.section-head) { grid-column: 2; }
+  .section-head ~ .prose > :first-child { margin-top: 0.125rem; }
+  .prose > :last-child { margin-bottom: 0; }
+
+  /* Research: papers in pairs across the full width, which keeps a long page short. */
+  .section > .wrap > .works { grid-column: 1 / -1; display: grid; grid-template-columns: none; gap: 2.25rem; margin-top: 1.75rem; }
+  .works-group h3 { margin: 0 0 0.875rem; }
+  .work-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .profile-works { max-width: none; }
+
+  /* Home: the three short sections share a row. */
+  main:has(> .hero) {
+    display: grid;
+    grid-template-columns: minmax(var(--gutter), 1fr) repeat(3, minmax(0, calc(var(--page) / 3))) minmax(var(--gutter), 1fr);
+  }
+  main > .hero, main > .hero + .section { grid-column: 1 / -1; }
+  main > .hero + .section ~ .section { padding-top: 0.5rem; }
+  main > .hero + .section ~ .section > .wrap { display: block; padding: 0 2rem 0 0; }
+  main > .hero + .section ~ .section .section-head { margin-bottom: 0.5rem; }
+  main > .hero + .section ~ .section h2 { font-size: 1.5rem; }
+  main > .hero ~ .section .entry { grid-template-columns: none; padding-block: 0 0.875rem; }
+  main > .section:nth-child(3) { grid-column: 2; }
+  main > .section:nth-child(4) { grid-column: 3; }
+  main > .section:nth-child(5) { grid-column: 4; }
+}
+
+main > .hero ~ .section .more-note { margin: 0; color: inherit; font-size: inherit; }
+
+/* ---------- 3. Profiles ---------- */
+
+.profile-head { gap: 1.25rem var(--between); align-items: start; }
+.profile-figure .work-meta { display: block; margin-top: 0.5rem; font-size: 0.875rem; }
+.profile-portrait { border: 0; }
+.profile-affiliation { margin-top: 0.375rem; font-size: 1.1875rem; }
+.profile-links { margin-top: 0.75rem; }
+.profile-bio { max-width: 42rem; }
+.profile-figure { grid-area: 1 / 1; }
+.profile-id { grid-area: 2 / 1; }
+.profile-bio { grid-area: 3 / 1; }
+.profile-bio > :last-child { margin-bottom: 0; }
+
+@media (min-width: 48rem) {
+  .profile-head { grid-template-columns: var(--side) minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .profile-figure { grid-area: 1 / 1 / span 2; }
+  .profile-id { grid-area: 1 / 2; }
+  .profile-bio { grid-area: 2 / 2; }
+}
+@media (min-width: 48rem) and (max-width: 55.99rem) {
+  :root { --side: 14rem; --between: 2rem; }
+}

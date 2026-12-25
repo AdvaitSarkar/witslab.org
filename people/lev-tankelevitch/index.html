@@ -29,13 +29,13 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="alternate" type="application/rss+xml" title="WITS Lab blog" href="/blog/feed.xml">
 
-  <link rel="preload" href="/assets/fonts/source-code-pro-light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/source-code-pro-semibold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
   <script src="/assets/js/contact.js" defer></script>
   <script src="/assets/js/nav.js" defer></script>
 </head>
-<body>
+<body data-section="people">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -63,11 +63,13 @@
   </header>
 
   <main id="main">
-    <section class="page-hero" aria-labelledby="title">
+    <section class="page-hero profile" aria-labelledby="title">
       <div class="wrap profile-head">
-        <!-- Portrait source: https://ai-tools-for-thought.github.io/workshop/assets/images/lev_tankelevitch.jpg -->
-        <img class="profile-portrait" src="/assets/img/people/lev-tankelevitch-640.jpg" width="640" height="640" alt="Portrait of Lev Tankelevitch" title="Photo &copy; LIZETTA">
-        <div>
+        <div class="profile-figure">
+          <!-- Portrait source: https://ai-tools-for-thought.github.io/workshop/assets/images/lev_tankelevitch.jpg -->
+          <img class="profile-portrait" src="/assets/img/people/lev-tankelevitch-640.jpg" width="640" height="640" alt="Portrait of Lev Tankelevitch" title="Photo &copy; LIZETTA">
+        </div>
+        <div class="profile-id">
           <p class="label">Senior affiliate</p>
           <h1 id="title">Lev Tankelevitch<span class="caret" aria-hidden="true"></span></h1>
           <p class="profile-affiliation">Microsoft Research</p>
@@ -77,15 +79,7 @@
             <li><a href="https://www.microsoft.com/en-us/research/project/tools-for-thought/">Tools for Thought</a></li>
           </ul>
         </div>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="about-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="about-title">About</h2>
-        </div>
-        <div class="prose">
+        <div class="prose profile-bio">
           <p>Lev Tankelevitch is a behavioural scientist and senior researcher at Microsoft Research in Cambridge. He studies how increasingly capable AI systems shape human cognition, behaviour, and society and how to design AI to protect and augment thinking in collaborative work.</p>
           <p>A guiding theme in his work is metacognition: the ability to monitor and guide one’s own thinking. His research examines how to design systems that increase people's awareness of their own goals, knowledge, and abilities when working with AI and help them stay well-calibrated.</p>
           <p>Prior to Microsoft, he ran field evaluations of health and education interventions at the Behavioural Insights Team. His cognitive neuroscience doctoral research at the University of Oxford explored how rewards shape what people pay attention to.</p>

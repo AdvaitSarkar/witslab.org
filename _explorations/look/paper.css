@@ -1,0 +1,122 @@
+/* 2 · Cut paper: the site as layers of paper. Blue fans show in the gap between the sheets. */
+
+:root {
+  --r: 24px;
+  --sky: #dfe8f8;
+  --lift: 0 1px 2px rgba(25, 34, 40, 0.14), 0 14px 24px -16px rgba(25, 34, 40, 0.5);
+  --sheet: url("/assets/img/texture/grain.svg") 0 0 / 300px 300px fixed, var(--paper);
+}
+
+/* Top sheet */
+.site-header {
+  background: var(--sheet);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 10px 18px -10px rgba(25, 34, 40, 0.4);
+  animation: none;
+}
+
+/* ---------- The blue layer ---------- */
+
+.hero, .page-hero { padding-bottom: calc(1.5rem + var(--r)); }
+.hero { padding-top: 1.5rem; }
+.page-hero { padding-top: 1.75rem; }
+
+.hero::before, .page-hero::before, .profile-head::before {
+  content: "";
+  z-index: -2;
+  pointer-events: none;
+  -webkit-mask: none;
+  mask: none;
+  background:
+    url("art/scallop-shadow.svg") 50% 100% / 48px 40px repeat-x,
+    linear-gradient(90deg, rgba(223, 232, 248, 0.95) 12%, rgba(223, 232, 248, 0.6) 50%, rgba(223, 232, 248, 0) 88%),
+    url("art/fans-sky.svg") right top / 480px 480px,
+    var(--sky);
+}
+.hero::before, .page-hero::before { inset: 0; height: auto; }
+
+/* Bottom sheet: its top edge is one more row of fans. */
+.hero::after, .page-hero::after, .profile-head::after, .site-footer::before {
+  content: "";
+  z-index: -1;
+  height: var(--r);
+  pointer-events: none;
+  background: var(--sheet);
+  --cut: radial-gradient(circle at 50% 100%, #000 calc(var(--r) - 0.5px), transparent var(--r)) 50% 100% / calc(2 * var(--r)) var(--r) repeat-x;
+  -webkit-mask: var(--cut);
+  mask: var(--cut);
+}
+.hero::after, .page-hero::after { position: absolute; inset: auto 0 0; }
+
+.suggestion { color: #5f7396; }
+/* Blue text needs to be a shade darker on the pale blue. */
+.profile-links a, .footer-email a, .page-hero .lede a { color: #1d50b8; }
+.status, .page-hero .label { color: #4b5b70; }
+
+/* ---------- Sheets on the page ---------- */
+
+.typing { border: 0; box-shadow: var(--lift); }
+.person, .card, .partner, .work {
+  border: 0;
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--lift);
+}
+.card.is-open, .partner.is-open { background: rgba(255, 255, 255, 0.55); box-shadow: none; }
+.portrait { border: 0; }
+.person, .work { transition: transform 160ms ease-out, box-shadow 160ms ease-out; }
+.person:hover, .work:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 1px 2px rgba(25, 34, 40, 0.12), 0 22px 30px -18px rgba(25, 34, 40, 0.55);
+}
+@media (prefers-reduced-motion: reduce) { .person, .work { transition: none; } }
+
+.work { padding: 1.125rem 1.375rem 1.25rem; }
+.work-list { gap: 1.25rem; }
+
+/* ---------- Profiles ---------- */
+
+.page-hero:has(.profile-head) { padding-bottom: 0; }
+.page-hero:has(.profile-head)::before, .page-hero:has(.profile-head)::after { content: none; }
+.profile-head::before, .profile-head::after { grid-area: 1 / 1 / span 2 / -1; margin-inline: calc(50% - 50vw); }
+.profile-head::before { align-self: stretch; margin-block: -1.75rem calc(-1 * var(--r)); }
+.profile-head::after { align-self: end; margin-bottom: calc(-1 * var(--r)); }
+.profile-id { padding-bottom: 1.25rem; }
+.profile-affiliation { color: #46566b; }
+.profile-bio { padding-top: calc(var(--r) + 0.25rem); }
+
+/* A photographic print lying on the page */
+.profile-portrait { padding: 9px; border-radius: 2px; background: #fff; box-shadow: var(--lift); transform: rotate(-1.4deg); }
+.profile-figure .work-meta { margin-top: 0.875rem; }
+
+@media (min-width: 48rem) {
+  .profile-head::before, .profile-head::after { grid-area: 1 / 1 / auto / -1; }
+  .profile-id { padding-top: 0.5rem; }
+}
+
+/* ---------- Footer: the blue layer again, under the bottom edge of the sheet ---------- */
+
+.site-footer {
+  isolation: isolate;
+  padding-top: var(--r);
+  background:
+    linear-gradient(90deg, rgba(223, 232, 248, 0.95) 30%, rgba(223, 232, 248, 0.35)),
+    url("art/fans-sky.svg") right top / 480px 480px,
+    var(--sky);
+  color: #46566b;
+}
+.site-footer .label { color: #46566b; }
+.site-footer::before, .site-footer::after {
+  position: absolute;
+  inset: 0 0 auto;
+  width: auto;
+  max-width: none;
+  transform: scaleY(-1);
+}
+.site-footer::after {
+  content: "";
+  z-index: -2;
+  height: 40px;
+  background: url("art/scallop-shadow.svg") 50% 100% / 48px 40px repeat-x;
+}

@@ -31,13 +31,13 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="alternate" type="application/rss+xml" title="WITS Lab blog" href="/blog/feed.xml">
 
-  <link rel="preload" href="/assets/fonts/source-code-pro-light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/source-code-pro-semibold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
   <script src="/assets/js/contact.js" defer></script>
   <script src="/assets/js/nav.js" defer></script>
 </head>
-<body>
+<body data-section="people">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -65,10 +65,12 @@
   </header>
 
   <main id="main">
-    <section class="page-hero" aria-labelledby="title">
+    <section class="page-hero profile" aria-labelledby="title">
       <div class="wrap profile-head">
-        <span class="profile-portrait" aria-hidden="true"></span>
-        <div>
+        <div class="profile-figure">
+          <span class="profile-portrait" aria-hidden="true"></span>
+        </div>
+        <div class="profile-id">
           <p class="label">Senior affiliate · <span class="sample-flag">Sample profile</span></p>
           <h1 id="title">Firstname Lastname<span class="caret" aria-hidden="true"></span></h1>
           <p class="profile-affiliation">Their lab or institution</p>
@@ -78,15 +80,7 @@
             <li><a href="https://example.com/contact">Email</a></li>
           </ul>
         </div>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="about-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="about-title">About</h2>
-        </div>
-        <div class="prose">
+        <div class="prose profile-bio">
           <p>Introduce the person and their research interests.</p>
           <p>Describe a question they study and how they approach it.</p>
           <p>Give an example of their work or relevant background.</p>

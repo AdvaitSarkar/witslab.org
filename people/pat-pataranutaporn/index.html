@@ -29,13 +29,13 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="alternate" type="application/rss+xml" title="WITS Lab blog" href="/blog/feed.xml">
 
-  <link rel="preload" href="/assets/fonts/source-code-pro-light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/source-code-pro-semibold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
   <script src="/assets/js/contact.js" defer></script>
   <script src="/assets/js/nav.js" defer></script>
 </head>
-<body>
+<body data-section="people">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -63,14 +63,14 @@
   </header>
 
   <main id="main">
-    <section class="page-hero" aria-labelledby="title">
+    <section class="page-hero profile" aria-labelledby="title">
       <div class="wrap profile-head">
-        <div>
+        <div class="profile-figure">
           <!-- Portrait source: https://patpat.world/wp-content/uploads/2024/10/pat-augmented-edited-1-1.jpg -->
           <img class="profile-portrait is-tall" src="/assets/img/people/pat-pataranutaporn-640.jpg" width="640" height="853" alt="Pat Pataranutaporn wearing a jacket with dinosaur spines down the back">
-          <small class="work-meta">Photo: Katherine Taylor/TEDx Boston</small>
+          <small class="photo-credit">Photo: Katherine Taylor/TEDx Boston</small>
         </div>
-        <div>
+        <div class="profile-id">
           <p class="label">Senior affiliate</p>
           <h1 id="title" class="long-name">Pat <span>Pataranutaporn<span class="caret" aria-hidden="true"></span></span></h1>
           <p class="profile-affiliation">MIT Media Lab</p>
@@ -80,15 +80,7 @@
             <li><a href="https://www.media.mit.edu/people/patpat/publications/">Publications</a></li>
           </ul>
         </div>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="about-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="about-title">About</h2>
-        </div>
-        <div class="prose">
+        <div class="prose profile-bio">
           <p>Pat Pataranutaporn is an assistant professor of media arts and sciences at MIT. He founded and leads the Cyborg Psychology group at the MIT Media Lab, where he also co-directs the Advancing Humans with AI research programme.</p>
           <p>How much of a chatbot’s personality do we bring to the conversation ourselves? In one experiment, Pat and his colleagues described the same chatbot to different groups as caring, manipulative or neutral. People who believed it cared about them judged it more trustworthy and rated its advice more highly.</p>
           <p>Pat also explores the social consequences of technology through science fiction. He co-created and wrote for <cite>Tomorrow and I</cite>, a Netflix anthology that imagines how new technologies might change everyday life in Thailand.</p>

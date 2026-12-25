@@ -1,0 +1,291 @@
+/* Chosen, and now built into the real site: see assets/css/site.css and _art/make_fans.py.
+
+   5 · Inlay: Ink's header, Cut paper's paper, Big type's typography, and Mosaic's patterns.
+   One rule ties them together: every pattern lives inside a fan, and every fan stands on a straight line.
+   Each section of the site has its own pattern, which also marks the links that lead there. */
+
+@font-face {
+  font-family: "Source Serif 4";
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("fonts/source-serif-4.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("fonts/source-serif-4-italic.woff2") format("woff2");
+}
+
+:root {
+  --night: #192228;
+  --lift: 0 1px 2px rgba(25, 34, 40, 0.14), 0 14px 24px -16px rgba(25, 34, 40, 0.5);
+  --lift-high: 0 1px 2px rgba(25, 34, 40, 0.12), 0 24px 32px -18px rgba(25, 34, 40, 0.55);
+  --edge: calc(50vw + 2.5rem); /* where the patterned fans begin */
+  --text: min(36rem, calc(50vw - 1rem)); /* header text stops before they do */
+  --wall: url("art/inlay-home.svg");
+  --link: #1f58c9; /* cursor blue, a shade darker so small text is easy to read on the grain */
+
+  /* Columns of art/inlay-cards.svg */
+  --bands: 0; --arcs: 1; --rays: 2; --eye: 3; --petals: 4; --steps: 5;
+  --cubes: 6; --diamonds: 7; --stripes: 8; --scales: 9; --arches: 10;
+}
+[data-page="research"] { --wall: url("art/inlay-research.svg"); }
+[data-page="people"] { --wall: url("art/inlay-people.svg"); }
+[data-page="experiments"] { --wall: url("art/inlay-experiments.svg"); }
+[data-page="partners"] { --wall: url("art/inlay-partners.svg"); }
+[data-page="press"] { --wall: url("art/inlay-press.svg"); }
+[data-page="blog"] { --wall: url("art/inlay-blog.svg"); }
+[data-page="careers"] { --wall: url("art/inlay-careers.svg"); }
+
+/* ---------- Type ---------- */
+
+:root { --sans: "Source Serif 4", Georgia, serif; --size: 1.125rem; --size-small: 1rem; }
+:root[data-body="sans"] { --sans: "Source Sans 3", system-ui, sans-serif; --size: 1.1875rem; --size-small: 1.0625rem; }
+body { font-size: var(--size); }
+a, .work-note { color: var(--link); }
+.site-nav a:hover, .site-nav a[aria-current], .nav-toggle:hover { color: var(--link); }
+
+.hero h1, .page-hero h1 { font-weight: 600; letter-spacing: -0.05em; line-height: 1.02; }
+.section h2 { font-weight: 600; font-size: clamp(1.625rem, 2.8vw, 2rem); letter-spacing: -0.04em; line-height: 1.12; }
+.works-group h3 { font-size: 1.125rem; letter-spacing: -0.01em; text-transform: none; }
+.work-title, span.work-title, .entry-title { font-size: var(--size); line-height: 1.32; }
+a.work-title { color: var(--ink); }
+.prose p, .lede, .work-blurb, .more-note { text-wrap: pretty; } /* no single words left on a last line */
+.work-blurb { font-size: var(--size-small); }
+a.work-title::after { content: "\2197"; margin-left: 0.25em; font-family: var(--mono); }
+
+/* ---------- Top sheet: paper, so the logo stays as it is ---------- */
+
+.site-header {
+  background: url("/assets/img/texture/grain.svg") 0 0 / 300px 300px fixed, var(--paper);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 6px 16px -6px rgba(11, 17, 21, 0.6);
+  animation: none;
+}
+
+/* ---------- The dark band ---------- */
+
+.hero, .page-hero { padding-block: 2rem 2.25rem; color: #f7f9fa; }
+
+.hero::before, .page-hero::before, .profile-head::before {
+  content: "";
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask: none;
+  mask: none;
+  background:
+    url("art/grain-light.svg") 0 0 / 300px 300px,
+    var(--wall) var(--edge) 100% no-repeat,
+    linear-gradient(90deg, rgba(25, 34, 40, 0.97) 15%, rgba(25, 34, 40, 0.5) 55%, rgba(25, 34, 40, 0) 90%),
+    radial-gradient(70% 160% at 88% 30%, rgba(40, 103, 225, 0.42), rgba(40, 103, 225, 0) 70%),
+    url("art/inlay-base.svg") var(--edge) 100% repeat-x,
+    var(--night);
+  box-shadow: 0 12px 22px -16px rgba(25, 34, 40, 0.75);
+}
+.hero::before, .page-hero::before { inset: 0; height: auto; }
+
+.hero .lede, .page-hero .lede { color: #d5dde3; }
+.page-hero .lede a, .page-hero .profile-links a { color: #a6c8ff; }
+.status, .page-hero .label { color: #a8b5c0; }
+.status::before { background: #a6c8ff; }
+.suggestion { font-weight: 300; color: #97a5b1; }
+.caret { width: 0.09em; background: #5a92ff; }
+.page-hero a:focus-visible, .site-footer :focus-visible { outline-color: #a6c8ff; }
+
+.typing { border: 0; color: var(--ink); box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.7); }
+.typing .caret { width: 0.06em; background: var(--cursor); }
+.typing .suggestion { color: var(--slate-text); }
+
+.hero h1 { font-size: clamp(2.25rem, 5.5vw, 4.375rem); }
+.page-hero h1 { font-size: clamp(2.5rem, 5.6vw, 4.5rem); }
+
+@media (min-width: 56rem) {
+  .page-hero > .wrap:not(.profile-head), .hero > .wrap { display: block; }
+  .page-hero > .wrap:not(.profile-head) > * { max-width: var(--text); }
+  .page-hero .lede { margin-top: 0.875rem; }
+
+  .hero { --edge: calc(50vw + 12.5rem); padding-top: 1.5rem; }
+  .hero .typing-demo { margin-bottom: 1.75rem; }
+  .hero .status { margin: 0 0 0.75rem; }
+  .hero h1 { max-width: 47rem; }
+  .hero .lede { max-width: 36rem; margin-top: 1.125rem; }
+}
+
+/* ---------- Paper ---------- */
+
+.person, .card, .partner, .work {
+  border: 0;
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--lift);
+}
+.card.is-open, .partner.is-open { background: rgba(255, 255, 255, 0.55); box-shadow: none; }
+.portrait { border: 0; }
+
+.person, .work { transition: transform 180ms ease-out, box-shadow 180ms ease-out; }
+.person:hover, .work:hover { transform: translateY(-3px); box-shadow: var(--lift-high); }
+
+/* Papers, and the signposts on the home page. The whole card is the link, and a fan
+   stands on its bottom edge. It opens a little wider when you reach for it. */
+.work, .hero ~ .section > .wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 1.125rem 1.375rem;
+}
+.work { gap: 0.375rem; }
+.work-list { gap: 1.25rem; }
+a.work-title::before, .hero ~ .section .more a::before { content: ""; position: absolute; inset: 0; z-index: 1; }
+.work-meta { margin-top: auto; padding: 0.375rem 5.75rem 0 0; }
+.work-note { padding-right: 5.75rem; }
+
+.work::after, .hero ~ .section > .wrap::after {
+  content: "";
+  position: absolute;
+  right: 1rem;
+  bottom: 0;
+  width: 84px;
+  height: 42px;
+  background: url("art/inlay-cards.svg") calc(var(--p, 0) * -92px) calc(var(--c, 0) * -50px) no-repeat;
+  transform-origin: 50% 100%;
+  transition: transform 220ms cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+:is(.work, .hero ~ .section > .wrap):hover::after { transform: scale(1.18); }
+
+.work:nth-child(4n + 2) { --c: 1; }
+.work:nth-child(4n + 3) { --c: 2; }
+.work:nth-child(4n + 4) { --c: 4; }
+/* Each research theme has a pattern, and the four of them make up that page's header.
+   Papers on profiles use the same family. */
+.profile-works .work:nth-child(1) { --p: var(--cubes); }
+.profile-works .work:nth-child(2) { --p: var(--arcs); }
+.profile-works .work:nth-child(3) { --p: var(--scales); }
+.profile-works .work:nth-child(4) { --p: var(--bands); }
+.profile-works .work:nth-child(5) { --p: var(--eye); --c: 3; }
+.works-group:nth-child(1) { --p: var(--eye); }
+.works-group:nth-child(2) { --p: var(--scales); }
+.works-group:nth-child(3) { --p: var(--cubes); }
+.works-group:nth-child(4) { --p: var(--arcs); }
+
+@media (prefers-reduced-motion: reduce) {
+  .person, .work, .work::after, .profile-portrait, .hero ~ .section > .wrap, .hero ~ .section > .wrap::after { transition: none; }
+}
+
+/* ---------- Home: a signpost to each section, carrying that section's pattern ---------- */
+
+.hero ~ .section { padding-block: 0 1.25rem; }
+.hero + .section { padding-top: 2rem; --p: var(--eye); --c: 1; }
+.hero + .section + .section { --p: var(--stripes); }
+.hero + .section + .section + .section { --p: var(--petals); --c: 4; }
+.hero + .section + .section + .section + .section { --p: var(--steps); --c: 2; }
+
+.hero ~ .section > .wrap {
+  width: calc(100% - 2 * var(--gutter));
+  max-width: var(--page);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--lift);
+  transition: transform 180ms ease-out, box-shadow 180ms ease-out;
+}
+.hero ~ .section > .wrap:hover { transform: translateY(-3px); box-shadow: var(--lift-high); }
+.hero ~ .section .section-head { margin-bottom: 0.5rem; }
+main > .hero ~ .section .more-note { margin-top: 0.125rem; }
+.hero ~ .section .more { margin-top: auto; padding: 0.875rem 5.75rem 0 0; }
+.hero ~ .section .entry a { position: relative; z-index: 2; }
+
+@media (min-width: 56rem) {
+  .hero + .section > .wrap { display: grid; column-gap: 2.5rem; padding-block: 1.375rem 1.25rem; }
+  .hero + .section .prose { max-width: 43rem; }
+  main > .hero + .section ~ .section > .wrap { display: flex; width: 100%; height: 100%; padding: 1.125rem 1.375rem; }
+  /* Three equal cards, 1.25rem apart, lined up with everything above. */
+  main > .hero + .section ~ .section { padding-top: 0; }
+  main > .section:nth-child(3) { padding-right: calc(1.25rem * 2 / 3); }
+  main > .section:nth-child(4) { padding-inline: calc(1.25rem / 3); }
+  main > .section:nth-child(5) { padding-left: calc(1.25rem * 2 / 3); }
+}
+
+/* ---------- Profiles ---------- */
+
+.page-hero:has(.profile-head) { padding-bottom: 0; }
+.page-hero:has(.profile-head)::before { content: none; }
+.profile-head::before {
+  grid-area: 1 / 1 / span 2 / -1;
+  align-self: stretch;
+  margin: -2rem calc(50% - 50vw) 0;
+}
+.profile-head h1, .profile-head .long-name { font-size: clamp(min(2.5rem, 10.4vw), 5.1vw, 4.125rem); }
+.profile-id { padding-bottom: 1.75rem; }
+.profile-affiliation { margin-top: 0.5rem; color: #d5dde3; }
+.profile-bio { padding-top: 0.5rem; color: var(--ink); }
+
+/* A photographic print, not quite straight until you reach for it */
+.profile-portrait {
+  padding: 9px;
+  border-radius: 2px;
+  background: #fff;
+  box-shadow: var(--lift);
+  transform: rotate(-1.4deg);
+  transition: transform 220ms ease-out, box-shadow 220ms ease-out;
+}
+.profile-portrait:hover { transform: rotate(0) translateY(-2px); box-shadow: var(--lift-high); }
+.profile-figure .work-meta { padding: 0; margin-top: 0.875rem; }
+
+@media (min-width: 48rem) {
+  .profile-head::before { grid-area: 1 / 1 / auto / -1; }
+  .profile-id { padding-top: 0.25rem; }
+  .profile-figure .work-meta { color: var(--slate-text); }
+}
+@media (min-width: 56rem) {
+  .profile-head { --edge: calc(50vw + 21rem); --wall: url("art/inlay-profile.svg"); }
+}
+
+/* ---------- Footer ---------- */
+
+main { flex: 1 0 auto; }
+.site-footer {
+  flex: none;
+  background:
+    url("art/grain-light.svg") 0 0 / 300px 300px,
+    linear-gradient(90deg, rgba(25, 34, 40, 0.97) 40%, rgba(25, 34, 40, 0.2)),
+    url("art/inlay-base.svg") calc(50vw + 2.5rem) 100% repeat-x,
+    var(--night);
+  color: #a8b5c0;
+}
+.site-footer .label { color: #a8b5c0; }
+.site-footer .footer-email, .site-footer .footer-email a { color: #a6c8ff; }
+.site-footer a { color: inherit; }
+
+/* ---------- Narrow screens: the fans stand along the bottom of the band ---------- */
+
+@media (max-width: 55.99rem) {
+  .hero, .page-hero { --edge: -27rem; padding-block: 1.5rem 7.5rem; }
+  .profile-head { --edge: -27rem; }
+  .profile-id { padding-bottom: 7rem; }
+  .hero::before, .page-hero::before, .profile-head::before {
+    background:
+      url("art/grain-light.svg") 0 0 / 300px 300px,
+      linear-gradient(to top, rgba(25, 34, 40, 0) 3.5rem, var(--night) 7.5rem),
+      var(--wall) var(--edge) 100% no-repeat,
+      var(--night);
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .profile-figure .work-meta { color: #a8b5c0; }
+}
+
+/* ---------- Printing and high-contrast modes drop backgrounds, so the text can't rely on them ---------- */
+
+@media print {
+  .hero, .page-hero, .hero .lede, .page-hero .lede, .page-hero .label, .status, .suggestion,
+  .profile-affiliation, .page-hero .profile-links a, .site-footer, .site-footer .label, .site-footer .footer-email a { color: var(--ink); }
+  .profile-head::before { display: none; }
+}
+@media (forced-colors: active) {
+  .profile-head::before { display: none; }
+  .person, .work, .hero ~ .section > .wrap { border: 1px solid; }
+}

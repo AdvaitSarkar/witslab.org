@@ -17,7 +17,8 @@
     list.replaceChildren(...posts);
     // Relative links and fragment links still belong to the blog, not the homepage.
     list.querySelectorAll("a[href]").forEach(function (link) {
-      link.href = new URL(link.getAttribute("href"), response.url).href;
+      var url = new URL(link.getAttribute("href"), response.url);
+      if (url.origin === location.origin) link.href = url.pathname + url.search + url.hash;
     });
     latest.replaceChildren(list);
   }
