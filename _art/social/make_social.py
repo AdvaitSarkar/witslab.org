@@ -16,9 +16,10 @@ differently and covers part of the banner with the profile picture:
     bluesky     1500 x 500    computers trim the top and bottom, so the fans stand higher
     linkedin    1512 x 256
     youtube     2560 x 1440   only televisions show it all; the rest show a strip across the middle
-    posts       3240 x 1920   three posts side by side, to pin on Instagram and TikTok, which have
-                              no banner; Instagram uses the middle 1440 of the height
+    posts       3240 x 1920   three posts side by side, to pin on Instagram and TikTok;
+                              Instagram uses the middle 1440 of the height
 
+For TikTok's profile background, reuse youtube-banner.jpg. The numbered TikTok files are posts.
 There are also four profile pictures, which work everywhere.
 
 The fans and their patterns come from _art/make_fans.py, so they match the website.
@@ -35,7 +36,7 @@ the extra pixels. In December 2026, that was only LinkedIn:
     bluesky     shrinks banners to 2000 wide before uploading them
     youtube     shows 2560 wide at most
     instagram   shrinks posts to 1080 wide
-    tiktok      takes photos up to 1080 wide
+    tiktok      takes photo posts up to 1080 wide
 
 
 HOW TO CHANGE IT
