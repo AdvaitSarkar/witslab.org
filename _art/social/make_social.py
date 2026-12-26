@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Draws the options for the lab's social media images.
+"""Draws the lab's social media images: banners, sets of three posts, and profile pictures.
 
-    python3 _explorations/social/make_social.py             draw everything as SVG, into art/
-    python3 _explorations/social/make_social.py --export    also save files ready to upload, into ready/
+    python3 _art/social/make_social.py             draw everything as SVG, into art/
+    python3 _art/social/make_social.py --export    also save files ready to upload, into ready/
 
-Drawing needs only Python 3.9 or later. Exporting also needs a Mac with Microsoft Edge,
-which turns the SVGs into pixels, and sips, which comes with macOS.
+To see every design on every platform, start the local preview and open /_art/social/.
+
+Drawing needs only Python 3.9 or later. Exporting takes about a minute, and also needs a Mac
+with Microsoft Edge, which turns the SVGs into pixels, and sips, which comes with macOS.
 
 There are five designs, each drawn separately for every platform, because each one crops
 differently and covers part of the banner with the profile picture:
@@ -20,6 +22,30 @@ differently and covers part of the banner with the profile picture:
 There are also four profile pictures, which work everywhere.
 
 The fans and their patterns come from _art/make_fans.py, so they match the website.
+
+
+SIZES, AND HIGH-RESOLUTION SCREENS
+
+The drawings can be saved at any size, but a bigger file only helps where the platform keeps
+the extra pixels. In December 2026, that was only LinkedIn:
+
+    linkedin    saved at twice its recommended size. It shows covers up to 1920 wide, but it cut
+                a 1512 file down to 1198, which looked soft. Four times looks the same as twice.
+    x           shows 1500 x 500 at most
+    bluesky     shrinks banners to 2000 wide before uploading them
+    youtube     shows 2560 wide at most
+    instagram   shrinks posts to 1080 wide
+    tiktok      takes photos up to 1080 wide
+
+
+HOW TO CHANGE IT
+
+Change a file's size         Edit its line in UPLOADS, keeping the proportions.
+Reshuffle the fans           Change the number in Chooser(...) in header, wall or paper. Peacock
+                             and skyline are laid out by hand instead.
+Move the lab's name          Edit words(), which places it for each platform.
+Add a design                 Write a function like the five below and add it to DESIGNS. Then add its
+                             name to explore.js, and its two buttons to index.html.
 """
 import math
 import os
@@ -504,7 +530,7 @@ PICTURES = {"logo": picture_logo, "fans": picture_fans, "closeup": picture_close
 UPLOADS = {
     "x-banner": ("x", None, 1500, 500, 2_000_000),
     "bluesky-banner": ("bluesky", None, 1998, 666, 1_000_000),
-    "linkedin-cover": ("linkedin", None, 1512, 256, 3_000_000),
+    "linkedin-cover": ("linkedin", None, 3024, 512, 3_000_000),
     "youtube-banner": ("youtube", None, 2560, 1440, 6_000_000),
     **{f"instagram-{i + 1}": ("posts", (i * POST, SPARE, POST, 1440), POST, 1440, 8_000_000) for i in range(3)},
     **{f"tiktok-{i + 1}": ("posts", (i * POST, 0, POST, 1920), POST, 1920, 8_000_000) for i in range(3)},
@@ -526,12 +552,11 @@ def pixels(svg, width, height, png, scratch):
 
 def export():
     with tempfile.TemporaryDirectory() as scratch:
-        shutil.rmtree(READY, ignore_errors=True)
-        os.makedirs(os.path.join(READY, "pictures"))
+        os.makedirs(os.path.join(READY, "pictures"), exist_ok=True)
         for option, draw in PICTURES.items():
             pixels(draw().svg(), 800, 800, os.path.join(READY, "pictures", option + ".png"), scratch)
         for design, draw in DESIGNS.items():
-            os.makedirs(os.path.join(READY, design))
+            os.makedirs(os.path.join(READY, design), exist_ok=True)
             for upload, (shape, view, width, height, limit) in UPLOADS.items():
                 png, jpg = os.path.join(scratch, "page.png"), os.path.join(READY, design, upload + ".jpg")
                 pixels(draw(shape).svg(view, (width, height)), width, height, png, scratch)

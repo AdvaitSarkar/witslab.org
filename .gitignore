@@ -28,5 +28,5 @@ __pycache__/
 /AGENTS.md
 /_templates/README.md
 
-# Social media images, saved by _explorations/social/make_social.py --export
-/_explorations/social/ready/
+# Social media images, saved by _art/social/make_social.py --export
+/_art/social/ready/
